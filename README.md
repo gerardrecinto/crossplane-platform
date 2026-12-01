@@ -1,5 +1,7 @@
 # crossplane-platform-lab
 
+**Live site:** [https://gerardrecinto.github.io/crossplane-platform/](https://gerardrecinto.github.io/crossplane-platform/)
+
 A self-service `WebApp` API built with Crossplane v2 on a local kind cluster. A developer writes six lines of YAML (image, port, replicas); Crossplane renders a Deployment and a Service, reports readiness back, puts deleted pieces back, and cleans up when the WebApp is deleted.
 
 ## Run it
