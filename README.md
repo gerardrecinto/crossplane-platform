@@ -40,4 +40,4 @@ Needs Docker, kind, kubectl and helm. About 3 minutes.
 
 ## Scope
 
-Local kind cluster only, no cloud provider and no credentials. The same pattern applies to cloud resources through Crossplane providers, which this lab does not exercise.
+Local kind cluster only, no cloud provider and no credentials. The same pattern applies to cloud resources through Crossplane providers.
