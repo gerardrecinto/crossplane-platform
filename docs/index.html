@@ -33,42 +33,57 @@ footer{text-align:center;color:var(--mut);padding:30px 20px 50px;font-size:14px}
 @keyframes pl-a{to{transform:translate(9vmax,7vmax) scale(1.15)}}
 @keyframes pl-b{to{transform:translate(-8vmax,10vmax) scale(.9)}}
 @keyframes pl-c{to{transform:translate(-10vmax,-6vmax) scale(1.1)}}
-.pl-bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#10b981,#06b6d4,#8b5cf6);z-index:99;pointer-events:none}
-html.pl .pl-hide{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-html.pl .pl-hide.pl-in{opacity:1;transform:none}
 html.pl h1{background:linear-gradient(100deg,#10b981,#06b6d4 45%,#8b5cf6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:pl-sheen 9s ease-in-out infinite alternate}
 @keyframes pl-sheen{to{background-position:100% 0}}
-html.pl .pl-lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-html.pl .pl-lift:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(6,182,212,.18);border-color:#06b6d4}
 html.pl pre{position:relative}
 .pl-copy{position:absolute;top:8px;right:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.15);color:inherit;cursor:pointer;opacity:0;transition:opacity .2s}
 pre:hover .pl-copy,.pl-copy:focus{opacity:1}
 @media (hover:none){.pl-copy{opacity:1}}
 html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-@media (prefers-reduced-motion:reduce){.pl-bg i,html.pl h1{animation:none}html.pl .pl-hide{opacity:1;transform:none;transition:none}.pl-bar{display:none}}
+@media (prefers-reduced-motion:reduce){.pl-bg i,html.pl h1{animation:none}}
 /* polish:end */
+</style><style id="ui">
+.ui-eyebrow{display:inline-flex;gap:8px;align-items:center;padding:5px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut);background:var(--card);margin-bottom:18px}
+.ui-eyebrow i{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:uiPing 2s infinite}
+@keyframes uiPing{70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.ui-beams-wrap{max-width:960px;margin:34px auto 0;overflow-x:auto}
+.ui-beams{width:100%;min-width:640px;height:auto;display:block}
+.ui-node rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.ui-node text{fill:var(--fg);font:600 14px system-ui,sans-serif}.ui-node text.sm{fill:var(--mut);font:400 11px system-ui,sans-serif}
+.ui-cap{fill:var(--mut);font:12px system-ui,sans-serif}
+.ui-ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:960px;margin:26px auto 0}
+@media(max-width:760px){.ui-ticks{grid-template-columns:repeat(2,1fr)}}
+.ui-tick{text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ui-tick b{display:block;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ui-tick span{font-size:13px;color:var(--mut)}
+.ui-spot{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s,border-color .25s}
+.ui-spot:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(6,182,212,.18),transparent 60%)}
+.ui-spot:hover{transform:translateY(-3px);border-color:#06b6d4}.ui-spot:hover:before{opacity:1}
+.rp-row{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.rp-pill{flex:1;min-width:140px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--code)}
+.rp-pill span{display:block;font-size:12px;color:var(--mut)}.rp-pill b{font-size:15px}
+.rp-pill.ok{border-color:#10b981}.rp-pill.bad{border-color:#ef4444}.rp-pill.warn{border-color:#f59e0b}
+.rp-btns{display:flex;gap:8px;flex-wrap:wrap}.rp-btns button{font:inherit;font-size:14px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.rp-btns button:hover{border-color:#06b6d4}.rp-btns button:focus-visible{outline:2px solid #06b6d4;outline-offset:2px}
+.rp-log{list-style:none;margin:14px 0 0;padding:0;font:13px ui-monospace,Menlo,monospace;color:var(--mut);min-height:92px}.rp-log li{padding:2px 0}.rp-log li.bad{color:#dc2626}
+.rp-note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.ui-progress{position:fixed;top:0;left:0;right:0;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#10b981,#06b6d4,#8b5cf6);z-index:99;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ui-eyebrow i{animation:none}}
 </style>
 </head><body>
 <header class="top"><b>crossplane-platform-lab</b><a href="#s0">Run it</a><a href="#s2">Files</a><a href="#s4">Scope</a><a class="gh" href="https://github.com/gerardrecinto/crossplane-platform">GitHub</a></header>
-<div class="hero"><h1>crossplane-platform-lab</h1><p>Crossplane v2 self-service WebApp API on kind: XRD, function pipeline Composition, readiness, drift repair, cleanup</p><p>A self-service <code>WebApp</code> API built with Crossplane v2 on a local kind cluster. A developer writes six lines of YAML (image, port, replicas); Crossplane renders a Deployment and a Service, reports readiness back, puts deleted pieces back, and cleans up when the WebApp is deleted.</p><div class="cta"><a class="btn p" href="https://github.com/gerardrecinto/crossplane-platform">View the code</a><a class="btn" href="#s0">Get started</a></div></div>
+<div class="hero"><span class="ui-eyebrow"><i></i>Crossplane 2.4.3 on kind</span><h1>crossplane-platform-lab</h1><p>Crossplane v2 self-service WebApp API on kind: XRD, function pipeline Composition, readiness, drift repair, cleanup</p><p>A self-service <code>WebApp</code> API built with Crossplane v2 on a local kind cluster. A developer writes six lines of YAML (image, port, replicas); Crossplane renders a Deployment and a Service, reports readiness back, puts deleted pieces back, and cleans up when the WebApp is deleted.</p><div class="cta"><a class="btn p" href="https://github.com/gerardrecinto/crossplane-platform">View the code</a><a class="btn" href="#s0">Get started</a></div><div class="ui-beams-wrap" id="beams"></div><div class="ui-ticks"><div class="ui-tick"><b data-to="6">6</b><span>lines of YAML a developer writes</span></div><div class="ui-tick"><b data-to="2">2</b><span>resources rendered per WebApp</span></div><div class="ui-tick"><b data-to="5">5</b><span>max replicas, enforced by the XRD</span></div><div class="ui-tick"><b data-to="6">6</b><span>scenarios the test covers</span></div></div></div>
 <main>
 <section id="s0"><h2>Run it</h2><div class="card"><p>Needs Docker, kind, kubectl and helm. About 3 minutes.</p>
 <pre><code>./scripts/up.sh      # kind cluster, Crossplane 2.4.3, the XRD, the Composition
 ./scripts/test.sh    # creates a WebApp and checks what happens
-./scripts/down.sh</code></pre></div></section><section id="s1"><h2>What the test checks</h2><div class="card"><div class="tw"><table><thead><tr><th>Step</th><th>Expected</th></tr></thead><tbody><tr><td>apply <code>examples/webapp.yaml</code></td><td>WebApp reaches Ready, Deployment has 2 replicas, Service on port 80</td></tr><tr><td>status</td><td><code>status.availableReplicas</code> is copied up from the Deployment</td></tr><tr><td>patch replicas to 3</td><td>Deployment scales to 3</td></tr><tr><td>patch replicas to 9</td><td>rejected by the XRD schema (maximum is 5)</td></tr><tr><td>delete the Service by hand</td><td>Crossplane recreates it</td></tr><tr><td>delete the WebApp</td><td>Deployment is garbage collected</td></tr></tbody></table></div></div></section><section id="s2"><h2>Files</h2><div class="card"><ul><li><code>platform/xrd.yaml</code>: the <code>WebApp</code> API (namespaced, Crossplane v2 style, no claims)</li><li><code>platform/composition.yaml</code>: a function pipeline using <code>function-go-templating</code></li><li><code>platform/functions.yaml</code>: the function package</li><li><code>platform/rbac.yaml</code>: lets Crossplane manage Deployments and Services</li><li><code>examples/webapp.yaml</code>: what a developer applies</li></ul></div></section><section id="s3"><h2>Two things that cost me time</h2><div class="card"><ul><li><b>Ready stayed False.</b> I first used <code>function-auto-ready</code>. It never marked the Deployment or Service ready, so the WebApp sat at <code>Unready resources: deployment, service</code>. The Composition now sets readiness itself: the Deployment is ready when <code>availableReplicas</code> reaches the requested count, the Service once it exists.</li><li><b>Permissions.</b> In v2 Crossplane composes Deployments directly, and its service account cannot manage them by default. <code>platform/rbac.yaml</code> adds a ClusterRole with the aggregation label.</li></ul></div></section><section id="s4"><h2>Scope</h2><div class="card"><p>Local kind cluster only, no cloud provider and no credentials. The same pattern applies to cloud resources through Crossplane providers, which this lab does not exercise.</p></div></section>
+./scripts/down.sh</code></pre></div></section><section id="s1"><h2>What the test checks</h2><div class="card"><div class="tw"><table><thead><tr><th>Step</th><th>Expected</th></tr></thead><tbody><tr><td>apply <code>examples/webapp.yaml</code></td><td>WebApp reaches Ready, Deployment has 2 replicas, Service on port 80</td></tr><tr><td>status</td><td><code>status.availableReplicas</code> is copied up from the Deployment</td></tr><tr><td>patch replicas to 3</td><td>Deployment scales to 3</td></tr><tr><td>patch replicas to 9</td><td>rejected by the XRD schema (maximum is 5)</td></tr><tr><td>delete the Service by hand</td><td>Crossplane recreates it</td></tr><tr><td>delete the WebApp</td><td>Deployment is garbage collected</td></tr></tbody></table></div></div></section><section id="s1b"><h2>Replay the test</h2><div class="card" id="replay"><div class="rp-row"><div class="rp-pill" data-k="app"><span>WebApp</span><b></b></div><div class="rp-pill" data-k="dep"><span>Deployment</span><b></b></div><div class="rp-pill" data-k="svc"><span>Service</span><b></b></div></div><div class="rp-btns"><button type="button" data-do="scale3">Scale to 3</button><button type="button" data-do="scale9">Scale to 9</button><button type="button" data-do="svc">Delete the Service</button><button type="button" data-do="del">Delete the WebApp</button><button type="button" data-do="reset">Reset</button></div><ul class="rp-log" aria-live="polite"></ul><p class="rp-note">A replay of what <code>scripts/test.sh</code> asserts. It is not a live cluster.</p></div></section><section id="s2"><h2>Files</h2><div class="card"><ul><li><code>platform/xrd.yaml</code>: the <code>WebApp</code> API (namespaced, Crossplane v2 style, no claims)</li><li><code>platform/composition.yaml</code>: a function pipeline using <code>function-go-templating</code></li><li><code>platform/functions.yaml</code>: the function package</li><li><code>platform/rbac.yaml</code>: lets Crossplane manage Deployments and Services</li><li><code>examples/webapp.yaml</code>: what a developer applies</li></ul></div></section><section id="s3"><h2>Two things that cost me time</h2><div class="card"><ul><li><b>Ready stayed False.</b> I first used <code>function-auto-ready</code>. It never marked the Deployment or Service ready, so the WebApp sat at <code>Unready resources: deployment, service</code>. The Composition now sets readiness itself: the Deployment is ready when <code>availableReplicas</code> reaches the requested count, the Service once it exists.</li><li><b>Permissions.</b> In v2 Crossplane composes Deployments directly, and its service account cannot manage them by default. <code>platform/rbac.yaml</code> adds a ClusterRole with the aggregation label.</li></ul></div></section><section id="s4"><h2>Scope</h2><div class="card"><p>Local kind cluster only, no cloud provider and no credentials. The same pattern applies to cloud resources through Crossplane providers, which this lab does not exercise.</p></div></section>
 </main>
 <footer>Built by <a href="https://github.com/gerardrecinto">Gerard Recinto</a>. <a href="https://github.com/gerardrecinto/crossplane-platform">Source</a></footer>
+<script src="anime.umd.min.js"></script><script src="ui.js"></script>
 <script id="polish">/* polish:start */
 (function(){try{
 var d=document,h=d.documentElement;h.classList.add("pl");
 var bg=d.createElement("div");bg.className="pl-bg";bg.setAttribute("aria-hidden","true");bg.innerHTML="<i></i><i></i><i></i>";d.body.insertBefore(bg,d.body.firstChild);
-var bar=d.createElement("div");bar.className="pl-bar";bar.setAttribute("aria-hidden","true");d.body.appendChild(bar);
-var tick=false;function sp(){var m=h.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";tick=false}
-addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(sp)}},{passive:true});sp();
-var sel="main h2,main h3,main p,main ul,main ol,main table,main pre,main details,section h2,section h3,section p,section ul,section pre,section table,.card,.step,.panel,.box,article,.tw,.stats>div";
-var els=[].slice.call(d.querySelectorAll(sel)).filter(function(e,i,a){return a.indexOf(e)===i&&!e.closest(".rv,.reveal,.pl-hide")&&!e.closest("nav,header,footer")});
-var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("pl-in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06}):null;
-els.forEach(function(e,i){e.classList.add("pl-hide");e.style.setProperty("--d",(i%4)*.06+"s");if(/card|step|panel|box/.test(e.className))e.classList.add("pl-lift");io?io.observe(e):e.classList.add("pl-in")});
 d.querySelectorAll("pre").forEach(function(p){if(p.querySelector(".pl-copy"))return;var b=d.createElement("button");b.type="button";b.className="pl-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=p.innerText.replace(/Copy$/,"").trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Press Ctrl+C"});setTimeout(function(){b.textContent="Copy"},1600)});p.appendChild(b)});
 }catch(e){}})();
 /* polish:end */
